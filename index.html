@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruwanpura Gems — Fine Gemstone Supplier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0a0f1e',
+            'navy-light': '#111827',
+            gold: '#c9a84c',
+            'gold-light': '#e2c97e',
+            champagne: '#f5e6c8',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #0a0f1e; color: #f5e6c8; font-family: 'Inter', sans-serif; }
+
+    /* Hero gem shimmer */
+    .gem-shimmer {
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        transparent 0deg,
+        rgba(201,168,76,0.03) 30deg,
+        rgba(100,149,237,0.05) 90deg,
+        transparent 120deg,
+        rgba(201,168,76,0.04) 200deg,
+        rgba(147,112,219,0.04) 260deg,
+        transparent 300deg,
+        rgba(201,168,76,0.03) 360deg
+      );
+      animation: shimmer 12s linear infinite;
+    }
+    @keyframes shimmer { to { transform: rotate(360deg); } }
+
+    /* Gem facet SVG glow */
+    .gem-glow { filter: drop-shadow(0 0 18px rgba(201,168,76,0.5)); }
+    .sapphire-glow { filter: drop-shadow(0 0 18px rgba(65,105,225,0.6)); }
+    .ruby-glow { filter: drop-shadow(0 0 18px rgba(220,20,60,0.5)); }
+    .spinel-glow { filter: drop-shadow(0 0 18px rgba(147,112,219,0.5)); }
+    .emerald-glow { filter: drop-shadow(0 0 14px rgba(46,139,87,0.5)); }
+    .topaz-glow { filter: drop-shadow(0 0 14px rgba(0,191,255,0.5)); }
+    .calibrated-glow { filter: drop-shadow(0 0 14px rgba(201,168,76,0.4)); }
+
+    /* Fade up animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gold divider */
+    .gold-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #c9a84c, transparent);
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    nav { backdrop-filter: blur(12px); background: rgba(10,15,30,0.85); }
+
+    /* Gem card hover */
+    .gem-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: all 0.4s ease;
+    }
+    .gem-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(255,255,255,0.02));
+      transform: translateY(-4px);
+    }
+
+    /* Pillar card */
+    .pillar-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid rgba(201,168,76,0.12);
+      transition: border-color 0.3s;
+    }
+    .pillar-card:hover { border-color: rgba(201,168,76,0.35); }
+
+    /* Form */
+    input, textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: #f5e6c8;
+      transition: border-color 0.3s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: rgba(201,168,76,0.6);
+    }
+    input::placeholder, textarea::placeholder { color: rgba(245,230,200,0.35); }
+
+    /* Marquee */
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* Section bg variants */
+    .section-alt { background: linear-gradient(180deg, #0a0f1e 0%, #0d1426 50%, #0a0f1e 100%); }
+
+    /* Rough gem shape */
+    .rough-gem {
+      clip-path: polygon(50% 0%, 85% 15%, 100% 50%, 85% 85%, 50% 100%, 15% 85%, 0% 50%, 15% 15%);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 border-b border-gold/10">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <svg width="32" height="32" viewBox="0 0 32 32" class="gem-glow">
+        <polygon points="16,2 28,10 28,22 16,30 4,22 4,10" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+        <polygon points="16,2 28,10 16,14" fill="rgba(201,168,76,0.15)"/>
+        <polygon points="16,14 28,10 28,22" fill="rgba(201,168,76,0.1)"/>
+        <polygon points="16,14 28,22 16,30" fill="rgba(201,168,76,0.2)"/>
+        <polygon points="16,14 16,30 4,22" fill="rgba(201,168,76,0.12)"/>
+        <polygon points="4,10 16,14 4,22" fill="rgba(201,168,76,0.08)"/>
+        <polygon points="16,2 4,10 16,14" fill="rgba(201,168,76,0.18)"/>
+      </svg>
+      <span class="font-serif text-xl text-champagne tracking-widest uppercase">Ruwanpura Gems</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-xs tracking-widest uppercase text-champagne/60 font-light">
+      <a href="#collection" class="hover:text-gold transition-colors">Collection</a>
+      <a href="#about" class="hover:text-gold transition-colors">About</a>
+      <a href="#shows" class="hover:text-gold transition-colors">Shows</a>
+      <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+    </div>
+    <a href="#contact" class="hidden md:block text-xs tracking-widest uppercase border border-gold/40 text-gold px-5 py-2 hover:bg-gold/10 transition-all">Enquire</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <!-- Background layers -->
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 30% 50%, rgba(65,105,225,0.08) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(147,112,219,0.06) 0%, transparent 50%), #0a0f1e;"></div>
+  <div class="gem-shimmer scale-150"></div>
+
+  <!-- Floating gem SVGs -->
+  <svg class="absolute top-24 right-16 opacity-20 sapphire-glow" width="120" height="140" viewBox="0 0 120 140">
+    <polygon points="60,0 110,35 110,105 60,140 10,105 10,35" fill="rgba(65,105,225,0.3)" stroke="rgba(65,105,225,0.8)" stroke-width="1"/>
+    <polygon points="60,0 110,35 60,50" fill="rgba(65,105,225,0.15)"/>
+    <polygon points="60,50 110,35 110,105" fill="rgba(65,105,225,0.2)"/>
+    <polygon points="60,50 110,105 60,140" fill="rgba(65,105,225,0.25)"/>
+    <polygon points="60,50 60,140 10,105" fill="rgba(65,105,225,0.18)"/>
+  </svg>
+  <svg class="absolute bottom-32 left-12 opacity-15 ruby-glow" width="90" height="100" viewBox="0 0 90 100">
+    <polygon points="45,0 80,25 80,75 45,100 10,75 10,25" fill="rgba(220,20,60,0.25)" stroke="rgba(220,20,60,0.7)" stroke-width="1"/>
+    <polygon points="45,0 80,25 45,38" fill="rgba(220,20,60,0.15)"/>
+    <polygon points="45,38 80,75 45,100" fill="rgba(220,20,60,0.2)"/>
+  </svg>
+  <svg class="absolute top-1/3 left-8 opacity-10 spinel-glow" width="70" height="80" viewBox="0 0 70 80">
+    <polygon points="35,0 65,20 65,60 35,80 5,60 5,20" fill="rgba(147,112,219,0.3)" stroke="rgba(147,112,219,0.6)" stroke-width="1"/>
+  </svg>
+
+  <!-- Hero content -->
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+    <p class="text-xs tracking-[0.4em] uppercase text-gold/70 mb-6 font-light">Est. 1999 · Bangkok, Thailand</p>
+    <h1 class="font-serif text-6xl md:text-8xl font-light text-champagne leading-none mb-2">Ruwanpura</h1>
+    <h1 class="font-serif text-6xl md:text-8xl font-light italic text-gold leading-none mb-8">Gems</h1>
+    <div class="gold-line mb-8"></div>
+    <p class="text-champagne/60 text-sm md:text-base font-light tracking-wide max-w-xl mx-auto leading-relaxed mb-12">
+      From Sri Lanka's ancient mines to the world's finest jewellers —<br class="hidden md:block"/>
+      precious and semi-precious gemstones of uncompromising quality.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#collection" class="inline-block border border-gold text-gold text-xs tracking-widest uppercase px-8 py-3.5 hover:bg-gold hover:text-navy transition-all duration-300">View Collection</a>
+      <a href="#contact" class="inline-block border border-champagne/20 text-champagne/60 text-xs tracking-widest uppercase px-8 py-3.5 hover:border-champagne/40 hover:text-champagne transition-all duration-300">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+    <span class="text-xs tracking-widest uppercase text-champagne/50">Scroll</span>
+    <div class="w-px h-12 bg-gradient-to-b from-gold/60 to-transparent animate-pulse"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="py-5 border-y border-gold/10 overflow-hidden" style="background: rgba(201,168,76,0.03);">
+  <div class="flex overflow-hidden">
+    <div class="marquee-track">
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Unheated Sapphires</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Blue Sapphires</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Rubies</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Mixed Spinels</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Calibrated Gems</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Rough Gemstones</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">GIA Certified</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">AGL Certified</span>
+      <span class="text-gold/30">✦</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Unheated Sapphires</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Blue Sapphires</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Rubies</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Mixed Spinels</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Calibrated Gems</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">Rough Gemstones</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">GIA Certified</span>
+      <span class="text-gold/30">✦</span>
+      <span class="text-xs tracking-[0.3em] uppercase text-gold/50">AGL Certified</span>
+      <span class="text-gold/30">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection" class="py-28 px-6 section-alt">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 fade-up">
+      <p class="text-xs tracking-[0.35em] uppercase text-gold/60 mb-4">What We Supply</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-light text-champagne mb-6">Our Collection</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+
+      <!-- Sapphires -->
+      <div class="gem-card rounded-sm p-8 flex flex-col items-center text-center fade-up">
+        <svg width="56" height="64" viewBox="0 0 56 64" class="sapphire-glow mb-5">
+          <polygon points="28,0 52,16 52,48 28,64 4,48 4,16" fill="rgba(65,105,225,0.25)" stroke="rgba(65,105,225,0.9)" stroke-width="1.2"/>
+          <polygon points="28,0 52,16 28,24" fill="rgba(65,105,225,0.2)"/>
+          <polygon points="28,24 52,16 52,48" fill="rgba(65,105,225,0.15)"/>
+          <polygon points="28,24 52,48 28,64" fill="rgba(65,105,225,0.3)"/>
+          <polygon points="28,24 28,64 4,48" fill="rgba(65,105,225,0.2)"/>
+          <polygon points="4,16 28,24 4,48" fill="rgba(65,105,225,0.12)"/>
+          <polygon points="28,0 4,16 28,24" fill="rgba(100,149,237,0.3)"/>
+        </svg>
+        <h3 class="font-serif text-xl text-champagne mb-2">Blue Sapphires</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">Calibrated · Heated & Unheated<br/>Ceylon origin · All sizes</p>
+      </div>
+
+      <!-- Unheated Sapphires -->
+      <div class="gem-card rounded-sm p-8 flex flex-col items-center text-center fade-up" style="transition-delay:0.1s">
+        <svg width="56" height="64" viewBox="0 0 56 64" class="mb-5" style="filter:drop-shadow(0 0 18px rgba(100,180,255,0.6))">
+          <polygon points="28,0 52,16 52,48 28,64 4,48 4,16" fill="rgba(100,180,255,0.2)" stroke="rgba(100,180,255,0.9)" stroke-width="1.2"/>
+          <polygon points="28,0 52,16 28,24" fill="rgba(135,206,250,0.25)"/>
+          <polygon points="28,24 52,16 52,48" fill="rgba(100,180,255,0.15)"/>
+          <polygon points="28,24 52,48 28,64" fill="rgba(100,180,255,0.28)"/>
+          <polygon points="28,24 28,64 4,48" fill="rgba(100,180,255,0.18)"/>
+          <polygon points="28,0 4,16 28,24" fill="rgba(200,230,255,0.3)"/>
+        </svg>
+        <h3 class="font-serif text-xl text-champagne mb-2">Unheated Sapphires</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">Multi-colour · No heat treatment<br/>Certified · Premium grade</p>
+      </div>
+
+      <!-- Rubies -->
+      <div class="gem-card rounded-sm p-8 flex flex-col items-center text-center fade-up" style="transition-delay:0.2s">
+        <svg width="56" height="64" viewBox="0 0 56 64" class="ruby-glow mb-5">
+          <polygon points="28,0 52,16 52,48 28,64 4,48 4,16" fill="rgba(220,20,60,0.2)" stroke="rgba(220,20,60,0.9)" stroke-width="1.2"/>
+          <polygon points="28,0 52,16 28,24" fill="rgba(255,50,80,0.25)"/>
+          <polygon points="28,24 52,16 52,48" fill="rgba(220,20,60,0.15)"/>
+          <polygon points="28,24 52,48 28,64" fill="rgba(220,20,60,0.3)"/>
+          <polygon points="28,24 28,64 4,48" fill="rgba(220,20,60,0.18)"/>
+          <polygon points="28,0 4,16 28,24" fill="rgba(255,100,120,0.3)"/>
+        </svg>
+        <h3 class="font-serif text-xl text-champagne mb-2">Rubies</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">Natural · Precious grade<br/>Pigeon blood & vivid red</p>
+      </div>
+
+      <!-- Spinels -->
+      <div class="gem-card rounded-sm p-8 flex flex-col items-center text-center fade-up" style="transition-delay:0.3s">
+        <svg width="56" height="64" viewBox="0 0 56 64" class="spinel-glow mb-5">
+          <polygon points="28,0 52,16 52,48 28,64 4,48 4,16" fill="rgba(147,112,219,0.2)" stroke="rgba(147,112,219,0.9)" stroke-width="1.2"/>
+          <polygon points="28,0 52,16 28,24" fill="rgba(180,140,240,0.25)"/>
+          <polygon points="28,24 52,16 52,48" fill="rgba(147,112,219,0.15)"/>
+          <polygon points="28,24 52,48 28,64" fill="rgba(147,112,219,0.28)"/>
+          <polygon points="28,24 28,64 4,48" fill="rgba(147,112,219,0.18)"/>
+          <polygon points="28,0 4,16 28,24" fill="rgba(200,170,255,0.3)"/>
+        </svg>
+        <h3 class="font-serif text-xl text-champagne mb-2">Mixed Spinels</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">Cobalt blue · Lavender · Pink<br/>Cushion · Emerald · Oval cuts</p>
+      </div>
+
+      <!-- Calibrated -->
+      <div class="gem-card rounded-sm p-8 flex flex-col items-center text-center fade-up" style="transition-delay:0.4s">
+        <svg width="56" height="56" viewBox="0 0 56 56" class="calibrated-glow mb-5">
+          <rect x="4" y="4" width="48" height="48" rx="4" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.8)" stroke-width="1.2"/>
+          <rect x="10" y="10" width="36" height="36" rx="2" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.4)" stroke-width="0.8"/>
+          <line x1="4" y1="20" x2="52" y2="20" stroke="rgba(201,168,76,0.2)" stroke-width="0.6"/>
+          <line x1="4" y1="36" x2="52" y2="36" stroke="rgba(201,168,76,0.2)" stroke-width="0.6"/>
+          <line x1="20" y1="4" x2="20" y2="52" stroke="rgba(201,168,76,0.2)" stroke-width="0.6"/>
+          <line x1="36" y1="4" x2="36" y2="52" stroke="rgba(201,168,76,0.2)" stroke-width="0.6"/>
+        </svg>
+        <h3 class="font-serif text-xl text-champagne mb-2">Calibrated Stones</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">Precision-cut to standard sizes<br/>Ideal for jewellery production</p>
+      </div>
+
+      <!-- Rough -->
+      <div class="gem-card rounded-sm p-8 flex flex-col items-center text-center fade-up" style="transition-delay:0.5s">
+        <div class="rough-gem w-14 h-14 mb-5" style="background: linear-gradient(135deg, rgba(46,139,87,0.4), rgba(0,100,60,0.2)); border: 1px solid rgba(46,139,87,0.7); filter: drop-shadow(0 0 14px rgba(46,139,87,0.5));"></div>
+        <h3 class="font-serif text-xl text-champagne mb-2">Rough Gemstones</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">Direct from mine · Sri Lanka<br/>Processed in-house</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <!-- Text -->
+      <div class="fade-up">
+        <p class="text-xs tracking-[0.35em] uppercase text-gold/60 mb-4">Our Story</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-light text-champagne mb-6 leading-tight">25 Years.<br/><span class="italic text-gold">One Standard.</span></h2>
+        <div class="w-12 h-px bg-gold/40 mb-8"></div>
+        <p class="text-champagne/55 text-sm leading-relaxed font-light mb-5">
+          Founded in 1999 in Sri Lanka — the island the world calls the Gem of the Indian Ocean — Ruwanpura Gems was built on a singular belief: that gemstone quality begins at the earth, not the cutting wheel.
+        </p>
+        <p class="text-champagne/55 text-sm leading-relaxed font-light mb-5">
+          We own and operate our mines directly, overseeing the extraction, rough selection, and processing of every stone before it reaches your hands. What reaches you has been traced from earth to bench, every step supervised.
+        </p>
+        <p class="text-champagne/55 text-sm leading-relaxed font-light">
+          Today, we operate from Bangkok's Jewelry Trade Center — supplying wholesalers, jewellers, and collectors across five continents from the same uncompromising position we started with.
+        </p>
+      </div>
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-5 fade-up" style="transition-delay:0.2s">
+        <div class="pillar-card rounded-sm p-7 text-center">
+          <p class="font-serif text-4xl text-gold mb-2">1999</p>
+          <p class="text-xs tracking-widest uppercase text-champagne/45 font-light">Year Founded</p>
+        </div>
+        <div class="pillar-card rounded-sm p-7 text-center">
+          <p class="font-serif text-4xl text-gold mb-2">25+</p>
+          <p class="text-xs tracking-widest uppercase text-champagne/45 font-light">Years of Expertise</p>
+        </div>
+        <div class="pillar-card rounded-sm p-7 text-center">
+          <p class="font-serif text-4xl text-gold mb-2">5</p>
+          <p class="text-xs tracking-widest uppercase text-champagne/45 font-light">Continents Served</p>
+        </div>
+        <div class="pillar-card rounded-sm p-7 text-center">
+          <p class="font-serif text-4xl text-gold mb-2">16.9K</p>
+          <p class="text-xs tracking-widest uppercase text-champagne/45 font-light">Instagram Followers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY RUWANPURA -->
+<section class="py-28 px-6 section-alt">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 fade-up">
+      <p class="text-xs tracking-[0.35em] uppercase text-gold/60 mb-4">Why Choose Us</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-light text-champagne mb-6">The Ruwanpura Standard</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="grid md:grid-cols-4 gap-5">
+      <div class="pillar-card rounded-sm p-7 fade-up">
+        <div class="w-8 h-8 mb-5 flex items-center justify-center">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <path d="M16 4 L4 10 L4 22 L16 28 L28 22 L28 10 Z" stroke="#c9a84c" stroke-width="1.2" fill="rgba(201,168,76,0.08)"/>
+            <path d="M16 4 L16 28 M4 10 L28 22 M28 10 L4 22" stroke="#c9a84c" stroke-width="0.6" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-lg text-champagne mb-3">Mine to Market</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">We own the mines. Full traceability from rough to polished — no middlemen, no mystery.</p>
+      </div>
+      <div class="pillar-card rounded-sm p-7 fade-up" style="transition-delay:0.1s">
+        <div class="w-8 h-8 mb-5">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <circle cx="16" cy="16" r="12" stroke="#c9a84c" stroke-width="1.2" fill="rgba(201,168,76,0.08)"/>
+            <path d="M10 16 L14 20 L22 12" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-lg text-champagne mb-3">Certified Quality</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">GIA, AGL, and IGI certified stones. Every significant gem documented and verified.</p>
+      </div>
+      <div class="pillar-card rounded-sm p-7 fade-up" style="transition-delay:0.2s">
+        <div class="w-8 h-8 mb-5">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <path d="M16 4 L20 12 L28 13 L22 19 L24 27 L16 23 L8 27 L10 19 L4 13 L12 12 Z" stroke="#c9a84c" stroke-width="1.2" fill="rgba(201,168,76,0.08)"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-lg text-champagne mb-3">Unheated Specialists</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">World-class selection of unheated sapphires and spinels. Nature's finest, untouched.</p>
+      </div>
+      <div class="pillar-card rounded-sm p-7 fade-up" style="transition-delay:0.3s">
+        <div class="w-8 h-8 mb-5">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <circle cx="16" cy="16" r="12" stroke="#c9a84c" stroke-width="1.2" fill="rgba(201,168,76,0.08)"/>
+            <path d="M16 8 L16 16 L22 19" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-lg text-champagne mb-3">Global Presence</h3>
+        <p class="text-xs text-champagne/45 leading-relaxed font-light">Present at JCK Las Vegas, GJX Tucson, Hong Kong, London & Bangkok Gems Fair annually.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWS & CERTS -->
+<section id="shows" class="py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14 fade-up">
+      <p class="text-xs tracking-[0.35em] uppercase text-gold/60 mb-4">Where We Show</p>
+      <h2 class="font-serif text-4xl font-light text-champagne mb-6">International Presence</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 fade-up">
+      <div class="pillar-card rounded-sm px-6 py-5 flex items-center gap-4">
+        <div class="w-1 h-8 bg-gold/40 rounded-full"></div>
+        <div>
+          <p class="text-sm text-champagne font-light">JCK Las Vegas</p>
+          <p class="text-xs text-champagne/40">USA · Annual</p>
+        </div>
+      </div>
+      <div class="pillar-card rounded-sm px-6 py-5 flex items-center gap-4">
+        <div class="w-1 h-8 bg-gold/40 rounded-full"></div>
+        <div>
+          <p class="text-sm text-champagne font-light">GJX Tucson</p>
+          <p class="text-xs text-champagne/40">USA · Annual</p>
+        </div>
+      </div>
+      <div class="pillar-card rounded-sm px-6 py-5 flex items-center gap-4">
+        <div class="w-1 h-8 bg-gold/40 rounded-full"></div>
+        <div>
+          <p class="text-sm text-champagne font-light">Hong Kong Gem Fair</p>
+          <p class="text-xs text-champagne/40">Asia · Annual</p>
+        </div>
+      </div>
+      <div class="pillar-card rounded-sm px-6 py-5 flex items-center gap-4">
+        <div class="w-1 h-8 bg-gold/40 rounded-full"></div>
+        <div>
+          <p class="text-sm text-champagne font-light">Bangkok Gems Fair</p>
+          <p class="text-xs text-champagne/40">Booths SS-35 & SS-37</p>
+        </div>
+      </div>
+      <div class="pillar-card rounded-sm px-6 py-5 flex items-center gap-4">
+        <div class="w-1 h-8 bg-gold/40 rounded-full"></div>
+        <div>
+          <p class="text-sm text-champagne font-light">London</p>
+          <p class="text-xs text-champagne/40">Europe · Annual</p>
+        </div>
+      </div>
+      <div class="pillar-card rounded-sm px-6 py-5 flex items-center gap-4">
+        <div class="w-1 h-8 bg-gold/40 rounded-full"></div>
+        <div>
+          <p class="text-sm text-champagne font-light">Switzerland</p>
+          <p class="text-xs text-champagne/40">Europe · Annual</p>
+        </div>
+      </div>
+    </div>
+    <!-- Cert badges -->
+    <div class="mt-10 flex flex-wrap justify-center gap-4 fade-up">
+      <div class="border border-gold/20 px-6 py-2.5 text-xs tracking-widest uppercase text-gold/60">GIA Certified</div>
+      <div class="border border-gold/20 px-6 py-2.5 text-xs tracking-widest uppercase text-gold/60">AGL Certified</div>
+      <div class="border border-gold/20 px-6 py-2.5 text-xs tracking-widest uppercase text-gold/60">IGI Certified</div>
+      <div class="border border-gold/20 px-6 py-2.5 text-xs tracking-widest uppercase text-gold/60">American Gem Society</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-28 px-6 section-alt">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14 fade-up">
+      <p class="text-xs tracking-[0.35em] uppercase text-gold/60 mb-4">Get In Touch</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-light text-champagne mb-6">Enquire About Our Stock</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Form -->
+      <div class="fade-up">
+        <form class="space-y-4" onsubmit="return false;">
+          <div class="grid grid-cols-2 gap-4">
+            <input type="text" placeholder="First Name" class="rounded-sm px-4 py-3 text-sm font-light w-full" />
+            <input type="text" placeholder="Last Name" class="rounded-sm px-4 py-3 text-sm font-light w-full" />
+          </div>
+          <input type="email" placeholder="Email Address" class="rounded-sm px-4 py-3 text-sm font-light w-full" />
+          <input type="text" placeholder="Company / Business" class="rounded-sm px-4 py-3 text-sm font-light w-full" />
+          <select class="rounded-sm px-4 py-3 text-sm font-light w-full" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.2); color: rgba(245,230,200,0.6);">
+            <option value="">Gem Type of Interest</option>
+            <option>Blue Sapphires</option>
+            <option>Unheated Sapphires</option>
+            <option>Rubies</option>
+            <option>Mixed Spinels</option>
+            <option>Calibrated Stones</option>
+            <option>Rough Gemstones</option>
+          </select>
+          <textarea placeholder="Tell us what you're looking for..." rows="4" class="rounded-sm px-4 py-3 text-sm font-light w-full resize-none"></textarea>
+          <button type="submit" class="w-full bg-gold text-navy text-xs tracking-widest uppercase py-4 font-medium hover:bg-gold-light transition-colors">Send Enquiry</button>
+        </form>
+      </div>
+      <!-- Contact info -->
+      <div class="fade-up space-y-8" style="transition-delay:0.2s">
+        <div>
+          <p class="text-xs tracking-widest uppercase text-gold/60 mb-3">Visit Us</p>
+          <p class="text-champagne/70 text-sm font-light leading-relaxed">Suite 102-103, Jewelery Trade Center<br/>919/1 Silom Rd, Bang Rak<br/>Bangkok 10500, Thailand</p>
+        </div>
+        <div>
+          <p class="text-xs tracking-widest uppercase text-gold/60 mb-3">Contact</p>
+          <p class="text-champagne/70 text-sm font-light mb-1">+66 92 686 2666</p>
+          <p class="text-champagne/70 text-sm font-light">sales.ruwanpura@gmail.com</p>
+        </div>
+        <div>
+          <p class="text-xs tracking-widest uppercase text-gold/60 mb-3">Online</p>
+          <a href="https://www.ruwanpuragems.com" class="text-gold/70 text-sm font-light hover:text-gold transition-colors block mb-1">www.ruwanpuragems.com</a>
+          <a href="https://www.instagram.com/ruwanpuragems" class="text-gold/70 text-sm font-light hover:text-gold transition-colors block">@ruwanpuragems</a>
+        </div>
+        <div class="border border-gold/15 rounded-sm p-5">
+          <p class="text-xs tracking-widest uppercase text-gold/50 mb-2">Bangkok Gems & Jewelry Fair</p>
+          <p class="text-champagne/50 text-xs font-light">Challenger 1 · Booths SS-35 & SS-37</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-gold/10 py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <svg width="20" height="20" viewBox="0 0 32 32" class="gem-glow opacity-70">
+        <polygon points="16,2 28,10 28,22 16,30 4,22 4,10" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+      </svg>
+      <span class="font-serif text-sm text-champagne/50 tracking-widest uppercase">Ruwanpura Gems</span>
+    </div>
+    <p class="text-xs text-champagne/25 font-light tracking-wide">© 2026 Ruwanpura Gems Co., Ltd. · Bangkok, Thailand</p>
+    <div class="flex gap-6 text-xs tracking-widest uppercase text-champagne/30">
+      <a href="https://www.instagram.com/ruwanpuragems" class="hover:text-gold/60 transition-colors">Instagram</a>
+      <a href="https://www.facebook.com/RuwanpuraGems" class="hover:text-gold/60 transition-colors">Facebook</a>
+      <a href="https://www.ruwanpuragems.com" class="hover:text-gold/60 transition-colors">Website</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
